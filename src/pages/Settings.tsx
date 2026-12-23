@@ -131,13 +131,10 @@ export default function Settings({ session }: { session: Session }) {
           <span>Help and contact</span>
           <ChevronRight />
         </a>
-        <a
-          className={s.row}
-          href={`mailto:privacy@eternivity.com?subject=${encodeURIComponent('Delete my Eternivity account')}&body=${encodeURIComponent(`Please delete my account (${user.email}) and all its data.`)}`}
-        >
+        <a className={s.row} href={`${PORTAL_URL}/profile`}>
           <span>
             Delete account
-            <small>Asks us to delete your account and data</small>
+            <small>Opens your account page, under Your data</small>
           </span>
           <ChevronRight />
         </a>
