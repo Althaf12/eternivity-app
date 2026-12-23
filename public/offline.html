@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
+    <title>Offline</title>
+    <style>
+      html, body { height: 100%; margin: 0; }
+      body {
+        background: #0b1020; color: #eef1fa; font-family: system-ui, Roboto, sans-serif;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 14px; padding: 24px; box-sizing: border-box; text-align: center;
+      }
+      svg { color: #7b84a0; }
+      h1 { margin: 0; font-size: 24px; font-weight: 600; }
+      p { margin: 0; color: #a7afc6; max-width: 320px; line-height: 1.5; }
+      .actions { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 320px; margin-top: 10px; }
+      button { height: 52px; border-radius: 10px; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer; }
+      .primary { background: #d4a55a; color: #1a1408; border: 0; }
+      .secondary { background: #121931; color: #eef1fa; border: 1px solid rgba(226,232,255,.15); }
+    </style>
+  </head>
+  <body>
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20M5.8 5.8A7 7 0 0 0 7 19h10a5 5 0 0 0 1.9-.4M22 15a5 5 0 0 0-5-5h-1.3A7 7 0 0 0 9.4 5.2"/></svg>
+    <h1>Can't reach this app</h1>
+    <p>Check your internet connection. If you are online, the app may be down for a moment.</p>
+    <div class="actions">
+      <button class="primary" id="retry">Try again</button>
+      <button class="secondary" id="home">All apps</button>
+    </div>
+    <script>
+      function shell(method) {
+        var c = window.Capacitor;
+        return c && c.nativePromise ? c.nativePromise('Shell', method, {}) : Promise.reject();
+      }
+      document.getElementById('home').onclick = function () { location.href = '/#/'; };
+      document.getElementById('retry').onclick = function () {
+        shell('lastFailedUrl').then(function (r) {
+          location.href = r && r.url ? r.url : '/#/';
+        }).catch(function () { location.href = '/#/'; });
+      };
+    </script>
+  </body>
+</html>

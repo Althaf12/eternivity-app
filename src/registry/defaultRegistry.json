@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "minSupportedShellVersion": "1.0.0",
+  "apps": [
+    {
+      "id": "expense-tracker",
+      "serviceCode": "ExpenseTracker",
+      "name": "Expense Tracker",
+      "summary": "Income, spending and monthly plans",
+      "url": "https://expensetracker.eternivity.com/",
+      "icon": "https://eternivity.com/app-icons/expense-tracker.svg",
+      "color": "#4cc38a",
+      "minShellVersion": "1.0.0",
+      "capabilities": [],
+      "secureScreen": false,
+      "status": "live"
+    },
+    {
+      "id": "password-vault",
+      "serviceCode": "PasswordVault",
+      "name": "Password Vault",
+      "summary": "Passwords encrypted on your device",
+      "url": "https://passwordvault.eternivity.com/",
+      "icon": "https://eternivity.com/app-icons/password-vault.svg",
+      "color": "#5b8cff",
+      "minShellVersion": "1.0.0",
+      "capabilities": ["secure-screen"],
+      "secureScreen": true,
+      "status": "live"
+    },
+    {
+      "id": "cricket-scorer",
+      "serviceCode": "CricketScorer",
+      "name": "Cricket Scorer",
+      "summary": "Ball-by-ball scoring and live links",
+      "url": "https://cricket.eternivity.com/",
+      "icon": "https://eternivity.com/app-icons/cricket-scorer.svg",
+      "color": "#3fae5a",
+      "minShellVersion": "1.0.0",
+      "capabilities": [],
+      "secureScreen": false,
+      "status": "live"
+    },
+    {
+      "id": "task-reminder",
+      "serviceCode": "TaskReminder",
+      "name": "Task Reminder",
+      "summary": "To-dos with reminders and a morning email",
+      "url": "https://tasks.eternivity.com/",
+      "icon": "https://eternivity.com/app-icons/task-reminder.svg",
+      "color": "#2bb3a0",
+      "minShellVersion": "1.0.0",
+      "capabilities": [],
+      "secureScreen": false,
+      "status": "live"
+    }
+  ]
+}

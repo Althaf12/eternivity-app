@@ -1,0 +1,158 @@
+.screen {
+  gap: 20px;
+}
+
+.title {
+  font-size: 18px;
+  font-family: var(--font);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 4px;
+}
+
+.profileText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.profileText strong {
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.profileText span {
+  color: var(--text-2);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: var(--text-3) !important;
+  font-size: 13px !important;
+}
+
+.group {
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 16px;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.row + .row {
+  border-top: 1px solid var(--hairline);
+}
+
+.row:active {
+  background: var(--raised);
+}
+
+.row > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.row small {
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.row > svg {
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+.switch {
+  appearance: none;
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--raised);
+  border: 1px solid var(--hairline-strong);
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 150ms var(--ease);
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--text-2);
+  transition: transform 180ms var(--ease);
+}
+
+.switch:checked {
+  background: var(--accent);
+}
+
+.switch:checked::after {
+  transform: translateX(20px);
+  background: var(--on-accent);
+}
+
+.switch:disabled {
+  opacity: 0.4;
+}
+
+.select {
+  background: var(--bg-deep);
+  color: var(--text);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 8px;
+  height: 40px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 15px;
+}
+
+.inlineError {
+  margin: 0 12px 12px;
+}
+
+.signOut {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.signOut p {
+  text-align: center;
+  color: var(--text-2);
+}
+
+.confirmRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.version {
+  margin-top: auto;
+  text-align: center;
+  color: var(--text-3);
+  font-size: 13px;
+}

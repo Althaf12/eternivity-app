@@ -1,0 +1,97 @@
+/*
+ * Eternivity launcher. Same direction as the portal: night navy frame, brass for the few things you act on,
+ * each app brings its own colour to its tile.
+ */
+:root {
+  color-scheme: dark;
+  --bg-deep: #070b17;
+  --bg: #0b1020;
+  --surface: #121931;
+  --raised: #1a2342;
+  --hairline: rgba(226, 232, 255, 0.08);
+  --hairline-strong: rgba(226, 232, 255, 0.15);
+  --text: #eef1fa;
+  --text-2: #a7afc6;
+  --text-3: #7b84a0;
+  --accent: #d4a55a;
+  --accent-hover: #e0b46c;
+  --on-accent: #1a1408;
+  --positive: #4cc38a;
+  --negative: #e5484d;
+
+  --font: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, Roboto, sans-serif;
+  --display: 'Bricolage Grotesque Variable', var(--font);
+
+  --r-control: 10px;
+  --r-card: 16px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Capacitor sets --safe-area-inset-* when the page is drawn under the system bars. */
+  --top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

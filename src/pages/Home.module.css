@@ -1,0 +1,221 @@
+.screen {
+  gap: 24px;
+}
+
+.hello {
+  padding-top: 12px;
+}
+
+.kicker {
+  color: var(--text-2);
+  font-size: 16px;
+}
+
+.hello h1 {
+  font-size: 34px;
+  overflow-wrap: anywhere;
+}
+
+.initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--accent);
+  font-family: var(--display);
+  font-weight: 600;
+}
+
+.offline {
+  padding: 12px 14px;
+  border-radius: var(--r-control);
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.updateBanner {
+  padding: 14px;
+  border-radius: var(--r-control);
+  border: 1px solid rgba(212, 165, 90, 0.4);
+  background: rgba(212, 165, 90, 0.1);
+  color: var(--accent);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.apps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionHead h2 {
+  font-size: 15px;
+  font-family: var(--font);
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.refresh {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.grid li {
+  animation: rise 420ms var(--ease) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.tile {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 14px 14px 14px;
+  min-height: 84px;
+  border-radius: var(--r-card);
+  border: 1px solid var(--hairline);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--app) 9%, transparent), transparent 55%),
+    var(--surface);
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-3);
+  transition:
+    transform 150ms var(--ease),
+    border-color 150ms var(--ease);
+}
+
+.tile:active {
+  transform: scale(0.985);
+  border-color: color-mix(in srgb, var(--app) 45%, transparent);
+}
+
+.tileText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tileName {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tileSummary {
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.beta {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--accent);
+}
+
+.empty {
+  color: var(--text-2);
+  padding: 20px;
+  border-radius: var(--r-card);
+  border: 1px dashed var(--hairline-strong);
+  text-align: center;
+}
+
+.footnote {
+  margin-top: auto;
+  text-align: center;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.sheetBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 5, 12, 0.6);
+  display: flex;
+  align-items: flex-end;
+  z-index: 10;
+  animation: fade 200ms var(--ease);
+}
+
+.sheet {
+  width: 100%;
+  background: var(--surface);
+  border-radius: 20px 20px 0 0;
+  padding: 24px 20px calc(var(--bottom) + 20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  animation: up 260ms var(--ease);
+}
+
+.sheet p {
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+
+.sheet button {
+  width: 100%;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes up {
+  from {
+    transform: translateY(40px);
+  }
+}
+
+.tile[data-opening] {
+  border-color: color-mix(in srgb, var(--app) 55%, transparent);
+  color: var(--app);
+}
