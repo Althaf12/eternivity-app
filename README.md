@@ -44,6 +44,7 @@ returns to the app afterwards.
 | `<a download>` with `blob:`/`data:` (how the apps export PDF/CSV) | saved to Downloads |
 | Ordinary file downloads on eternivity.com | Android download manager, with the sign-in cookies |
 | Password Vault, and any registry entry with `secureScreen: true` | screenshots and app-switcher preview blocked |
+| Voice entry (`voiceListen`) | the phone's own recogniser, on the phone alone where Android can; asks for the microphone on first use |
 | App lock (Settings) | fingerprint/face/PIN on start and after N minutes away |
 
 Pages on `*.eternivity.com` can also call the native API directly (`window.Capacitor`, plugin `Shell`): see

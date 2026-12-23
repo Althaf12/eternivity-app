@@ -1,5 +1,6 @@
 package com.eternivity.app;
 
+import android.Manifest;
 import android.content.ActivityNotFoundException;
 import android.content.ContentResolver;
 import android.content.ContentValues;
@@ -35,10 +36,13 @@ import androidx.fragment.app.FragmentActivity;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
+import com.getcapacitor.PermissionState;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.WebViewListener;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import java.io.ByteArrayOutputStream;
@@ -61,10 +65,10 @@ import org.json.JSONException;
 
 /**
  * Native side of the Eternivity shell: navigation policy, sign-in HTTP, Google sign-in, app lock,
- * screenshot blocking and file saving. Its JS API is the ShellPlugin interface in src/native/shell.ts.
+ * screenshot blocking, file saving and speech to text. Its JS API is the ShellPlugin interface in src/native/shell.ts.
  * Only pages on https://*.eternivity.com get the bridge (server.allowNavigation), so only they can call this.
  */
-@CapacitorPlugin(name = "Shell")
+@CapacitorPlugin(name = "Shell", permissions = @Permission(alias = "microphone", strings = { Manifest.permission.RECORD_AUDIO }))
 public class ShellPlugin extends Plugin {
 
     static final String PREFS = "eternivity_shell";
@@ -76,11 +80,13 @@ public class ShellPlugin extends Plugin {
 
     private final ExecutorService io = Executors.newCachedThreadPool();
     private final Set<String> secureHosts = new HashSet<>();
+    private SpeechListener speech;
     private volatile String lastFailedUrl;
     private volatile String userAgent = "EternivityApp/1";
 
     @Override
     public void load() {
+        speech = new SpeechListener(getContext());
         SharedPreferences prefs = prefs();
         secureHosts.addAll(prefs.getStringSet(KEY_SECURE_HOSTS, new HashSet<>()));
         String ua = bridge.getWebView().getSettings().getUserAgentString();
@@ -91,6 +97,8 @@ public class ShellPlugin extends Plugin {
                 @Override
                 public void onPageCommitVisible(WebView view, String url) {
                     applySecureFlag(url);
+                    // A new page has no one listening for the old one's words
+                    speech.cancel();
                 }
             }
         );
@@ -527,6 +535,104 @@ public class ShellPlugin extends Plugin {
         } else {
             android.widget.Toast.makeText(getContext(), "Saved to Downloads: " + name, android.widget.Toast.LENGTH_LONG).show();
         }
+    }
+
+    // ---------------------------------------------------------------- voice
+
+    /** What this phone can do for a language: on the phone alone (ready, download, none), and with its speech service. */
+    @PluginMethod
+    public void voiceInfo(PluginCall call) {
+        String lang = call.getString("lang", "en-US");
+        getActivity().runOnUiThread(() ->
+            speech.deviceState(lang, state -> {
+                JSObject ret = new JSObject();
+                ret.put("device", state);
+                ret.put("online", speech.hasOnline());
+                call.resolve(ret);
+            })
+        );
+    }
+
+    @PluginMethod
+    public void voiceDownload(PluginCall call) {
+        String lang = call.getString("lang", "en-US");
+        getActivity().runOnUiThread(() ->
+            speech.download(lang, done -> {
+                JSObject ret = new JSObject();
+                ret.put("done", done);
+                call.resolve(ret);
+            })
+        );
+    }
+
+    /** Listens for one turn and calls back with listening, text (so far), then end or problem. */
+    @PluginMethod(returnType = PluginMethod.RETURN_CALLBACK)
+    public void voiceListen(PluginCall call) {
+        if (getPermissionState("microphone") == PermissionState.GRANTED) startListening(call);
+        else requestPermissionForAlias("microphone", call, "microphoneAnswered");
+    }
+
+    @PermissionCallback
+    private void microphoneAnswered(PluginCall call) {
+        if (getPermissionState("microphone") == PermissionState.GRANTED) startListening(call);
+        else call.reject("The microphone is not allowed", "BLOCKED");
+    }
+
+    private void startListening(PluginCall call) {
+        String lang = call.getString("lang", "en-US");
+        boolean onDevice = Boolean.TRUE.equals(call.getBoolean("onDevice", false));
+        call.setKeepAlive(true);
+        getActivity().runOnUiThread(() ->
+            speech.listen(
+                lang,
+                onDevice,
+                new SpeechListener.Events() {
+                    @Override
+                    public void listening() {
+                        send("listening", null, null, false);
+                    }
+
+                    @Override
+                    public void text(String text) {
+                        send("text", text, null, false);
+                    }
+
+                    @Override
+                    public void end(String text) {
+                        send("end", text, null, true);
+                    }
+
+                    @Override
+                    public void problem(String problem) {
+                        send("problem", null, problem, true);
+                    }
+
+                    private void send(String type, String text, String problem, boolean last) {
+                        JSObject ret = new JSObject();
+                        ret.put("type", type);
+                        if (text != null) ret.put("text", text);
+                        if (problem != null) ret.put("problem", problem);
+                        if (last) call.setKeepAlive(false);
+                        call.resolve(ret);
+                    }
+                }
+            )
+        );
+    }
+
+    @PluginMethod
+    public void voiceStop(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            speech.stop();
+            call.resolve();
+        });
+    }
+
+    /** The microphone closes when the app leaves the screen. */
+    @Override
+    protected void handleOnPause() {
+        super.handleOnPause();
+        speech.stop();
     }
 
     // ---------------------------------------------------------------- home
