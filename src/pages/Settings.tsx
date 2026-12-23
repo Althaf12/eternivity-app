@@ -48,7 +48,7 @@ export default function Settings({ session }: { session: Session }) {
   async function signOut() {
     setBusy(true)
     await session.signOut().finally(() => setBusy(false))
-    navigate('sign-in', undefined, true)
+    navigate('home', undefined, true)
   }
 
   const providers = (user.authProviders ?? []).map((p) => (p === 'GOOGLE' ? 'Google' : p === 'LOCAL' ? 'Password' : p))

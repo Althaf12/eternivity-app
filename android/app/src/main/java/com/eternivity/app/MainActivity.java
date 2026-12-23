@@ -89,7 +89,7 @@ public class MainActivity extends BridgeActivity {
         String url = wv.getUrl();
         if (NavigationPolicy.isLauncherHome(url)) {
             moveTaskToBack(true);
-        } else if (url != null && url.contains("/offline.html")) {
+        } else if (NavigationPolicy.isSignInScreen(url) || (url != null && url.contains("/offline.html"))) {
             wv.loadUrl(NavigationPolicy.LAUNCHER_HOME);
         } else if (wv.canGoBack()) {
             wv.goBack();
