@@ -2,7 +2,7 @@
 
 One Android app for every Eternivity app. It is a [Capacitor](https://capacitorjs.com) shell:
 
-- **Launcher** (this repo's `src/`, React + Vite): sign-in, the list of apps, settings. Bundled in the APK and
+- **Launcher** (this repo's `src/`, React + Vite): the welcome page, sign-in, the list of apps, settings. Bundled in the APK and
   served inside the phone at `https://app.eternivity.com`. **Never host a real website at that address.**
 - **The apps themselves** (Expense Tracker, Password Vault, Cricket Scorer, Task Reminder, and future ones) load
   from their live sites (`https://<app>.eternivity.com`) full-screen in the same WebView. They share the sign-in
@@ -24,6 +24,19 @@ The launcher reads `https://eternivity.com/apps.json` (in the portal repo, `publ
 A new APK is only needed for a new native capability or permission, a launcher change, or the yearly Play target-API update.
 Set `minShellVersion` on an entry if it needs a newer app: older installs then show an "update" prompt for that app.
 
+## The welcome page
+
+People who are not signed in see the home page of eternivity.com, built into the app (`src/pages/Welcome`), so it opens
+at once and works offline. Signed-in people never see it. A design change on the site reaches the app only with a new APK:
+
+1. Copy `stage/` and `demos/` from the portal's `src/pages/Home`, `Home.module.css` to `Welcome.module.css`, and any
+   changed pictures in `public/scene` and `public/logo`. Imports and React types differ slightly: compare before replacing.
+2. `Welcome.tsx` and `Frame.module.css` (header, footer) are this app's own versions; `site.css` holds the portal's
+   `base.css` for this page only. Carry changes over by hand, and keep the wording true inside an app.
+
+Create account and Sign in open the app's screens. Guest buttons open the app itself. About, the policies and the
+"See all it does" pages open from eternivity.com, and their sign-in, sign-up and home links come back to the app.
+
 ## How sign-in works
 
 The launcher calls auth through the native `Shell.http` method (not `fetch`). Its requests use, and its responses
@@ -39,7 +52,7 @@ returns to the app afterwards.
 | Links inside `*.eternivity.com` | stay in the app |
 | Other links | open in a Chrome Custom Tab (no native access) |
 | `mailto:`, `tel:`, Play Store | open the phone's app for them |
-| Back button | goes back; from an app's first page to the launcher; from the launcher it leaves |
+| Back button | goes back; from an app's first page or the sign-in screens to the launcher; from the launcher it leaves |
 | Page fails to load | bundled offline page with "Try again" |
 | `<a download>` with `blob:`/`data:` (how the apps export PDF/CSV) | saved to Downloads |
 | Ordinary file downloads on eternivity.com | Android download manager, with the sign-in cookies |
@@ -93,8 +106,6 @@ Release builds are signed when `android/keystore.properties` exists (git-ignored
 
 ## Not done yet (see the plan)
 
-- In-app account deletion (Play requires it): needs a delete endpoint in auth and every backend. Settings has a
-  "Delete account" row that emails privacy@eternivity.com for now.
 - Task Reminder notifications on the phone, Cricket keep-awake while scoring: the native side exists
   (`@capacitor/local-notifications`, `Shell.keepAwake`); the apps need to call them.
 - CI workflow and Play Console setup.

@@ -1,0 +1,16 @@
+.stage {
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* The tallest the window gets, so a phone's address bar sliding away doesn't resize it */
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.on {
+  visibility: visible;
+}

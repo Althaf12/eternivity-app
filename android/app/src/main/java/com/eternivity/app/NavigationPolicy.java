@@ -111,12 +111,21 @@ public final class NavigationPolicy {
         }
     }
 
+    /**
+     * True on the sign-in and create-account screens, where back goes to the launcher's home. An app may have sent
+     * the person here because it needs an account, so going back in the history would only bring them here again.
+     */
+    public static boolean isSignInScreen(String url) {
+        if (url == null) return false;
+        String u = url.toLowerCase(Locale.ROOT);
+        return u.startsWith(LAUNCHER_ORIGIN + "/#/sign-in") || u.startsWith(LAUNCHER_ORIGIN + "/#/register");
+    }
+
     /** True when the URL is the launcher's home screen (back there leaves the app). */
     public static boolean isLauncherHome(String url) {
         if (url == null) return false;
         String u = url.toLowerCase(Locale.ROOT);
         return u.equals(LAUNCHER_ORIGIN) || u.equals(LAUNCHER_ORIGIN + "/") || u.equals(LAUNCHER_ORIGIN + "/#/")
-            || u.equals(LAUNCHER_ORIGIN + "/#") || u.equals(LAUNCHER_ORIGIN + "/index.html")
-            || u.startsWith(LAUNCHER_ORIGIN + "/#/sign-in");
+            || u.equals(LAUNCHER_ORIGIN + "/#") || u.equals(LAUNCHER_ORIGIN + "/index.html");
     }
 }

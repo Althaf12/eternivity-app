@@ -1,13 +1,17 @@
 package com.eternivity.app;
 
 import android.graphics.Bitmap;
+import android.net.Uri;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import com.getcapacitor.Bridge;
 import com.getcapacitor.BridgeWebViewClient;
 
-/** Adds two things to Capacitor's client: iframes are never redirected, and failed page loads are remembered. */
+/**
+ * Adds to Capacitor's client: iframes are never redirected, failed page loads are remembered, and the site's own
+ * sign-in, sign-up and home pages give way to the app's screens even when the site opens them without a page load.
+ */
 public class ShellWebViewClient extends BridgeWebViewClient {
 
     private final ShellPlugin shell;
@@ -28,6 +32,16 @@ public class ShellWebViewClient extends BridgeWebViewClient {
     public void onPageStarted(WebView view, String url, Bitmap favicon) {
         super.onPageStarted(view, url, favicon);
         if (shell != null) shell.applySecureFlag(url);
+    }
+
+    /** The portal changes page in place (history.pushState), which shouldOverrideUrlLoading never sees. */
+    @Override
+    public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) {
+        super.doUpdateVisitedHistory(view, url, isReload);
+        if (url == null || shell == null) return;
+        Uri u = Uri.parse(url);
+        NavigationPolicy.Decision d = NavigationPolicy.decide(u.getScheme(), u.getHost(), u.getPort(), u.getUserInfo(), u.getPath(), null, url);
+        if (d.kind == NavigationPolicy.Kind.REDIRECT) view.post(() -> view.loadUrl(d.target));
     }
 
     @Override

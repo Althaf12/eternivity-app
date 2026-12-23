@@ -1,0 +1,146 @@
+/*
+ * The look of eternivity.com (the portal's src/styles/base.css) for the welcome page. Everything hangs on the class
+ * the page puts on <html>, so the launcher's own screens keep theirs.
+ */
+html.site {
+  color-scheme: dark;
+
+  /* Night navy ramp */
+  --bg-deep: #060914;
+  --bg: #080c1a;
+  --hairline: rgba(226, 232, 255, 0.1);
+  --hairline-strong: rgba(226, 232, 255, 0.2);
+  /* Edge of a form field: 3:1 against the pane, so people can see where to type */
+  --field-edge: rgba(226, 232, 255, 0.46);
+
+  /* Glass. A pane sets --pane as background and --blur as backdrop-filter */
+  --surface: rgba(11, 16, 34, 0.8);
+  --raised: rgba(226, 232, 255, 0.09);
+  --field: rgba(4, 7, 18, 0.5);
+  --menu: #121830;
+  --blur: blur(26px) saturate(1.5);
+  --pane: linear-gradient(155deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.02) 42%), var(--surface);
+  --pane-light: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 32px 64px -24px rgba(2, 4, 12, 0.75);
+  --text: #eef1fa;
+  --text-2: #bcc4d9;
+  --text-3: #a9b2cc;
+
+  /* Each app's own colour, used only inside its preview and tile */
+  --app-tasks: #2bb3a0;
+  --app-vault: #5b8cff;
+  --app-cricket: #3fae5a;
+  --app-cricket-ball: #f2b33d;
+  --app-money: #4cc38a;
+
+  /* One accent: brass, like a key. Dark text sits on it. */
+  --accent: #d4a55a;
+  --accent-hover: #e0b46c;
+  --on-accent: #1a1408;
+  --positive: #4cc38a;
+  --negative: #ff9a9f;
+
+  --font: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Red Hat Display Variable', var(--font);
+  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --r-small: 6px;
+  --r-control: 12px;
+  --r-card: 22px;
+  --r-panel: 26px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 150ms;
+  --enter: 360ms;
+}
+
+html.site body {
+  font-size: 15px;
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html.site {
+    --surface: rgba(14, 20, 41, 0.94);
+  }
+}
+
+:where(.site) h1,
+:where(.site) h2,
+:where(.site) h3 {
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+:where(.site) h1,
+:where(.site) h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+:where(.site) a {
+  text-decoration: none;
+}
+
+/* Buttons */
+:where(.site) .btn-primary,
+:where(.site) .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font: 500 15px/1 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease),
+    transform var(--fast) var(--ease);
+}
+
+:where(.site) .btn-primary {
+  background: var(--text);
+  color: var(--bg);
+  border: 1px solid transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+:where(.site) .btn-primary:hover {
+  background: #ffffff;
+  color: var(--bg);
+}
+
+:where(.site) .btn-secondary {
+  background: rgba(24, 31, 56, 0.72);
+  color: var(--text);
+  border: 1px solid var(--hairline-strong);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+:where(.site) .btn-secondary:hover {
+  background: rgba(48, 57, 90, 0.8);
+  border-color: var(--hairline-strong);
+  color: var(--text);
+}
+
+:where(.site) .btn-primary:active,
+:where(.site) .btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Read by screen readers, not shown */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

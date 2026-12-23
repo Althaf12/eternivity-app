@@ -96,6 +96,9 @@ export function useSession(): Session {
       if (u) {
         setUser(u)
         setStatus('signed-in')
+      } else {
+        // Nobody has signed in on this phone: show the welcome page now, without waiting for the network.
+        setStatus('signed-out')
       }
       await reload()
     })()

@@ -76,9 +76,20 @@ public class NavigationPolicyTest {
     public void launcherHome() {
         assertTrue(NavigationPolicy.isLauncherHome("https://app.eternivity.com/#/"));
         assertTrue(NavigationPolicy.isLauncherHome("https://app.eternivity.com/"));
-        assertTrue(NavigationPolicy.isLauncherHome("https://app.eternivity.com/#/sign-in?return=x"));
+        assertFalse(NavigationPolicy.isLauncherHome("https://app.eternivity.com/#/sign-in?return=x"));
         assertFalse(NavigationPolicy.isLauncherHome("https://app.eternivity.com/#/settings"));
         assertFalse(NavigationPolicy.isLauncherHome("https://tasks.eternivity.com/"));
+    }
+
+    @Test
+    public void backFromSignInGoesHome() {
+        assertTrue(NavigationPolicy.isSignInScreen("https://app.eternivity.com/#/sign-in"));
+        assertTrue(NavigationPolicy.isSignInScreen("https://app.eternivity.com/#/sign-in?return=x"));
+        assertTrue(NavigationPolicy.isSignInScreen("https://app.eternivity.com/#/register"));
+        assertFalse(NavigationPolicy.isSignInScreen("https://app.eternivity.com/#/forgot"));
+        assertFalse(NavigationPolicy.isSignInScreen("https://app.eternivity.com/#/"));
+        assertFalse(NavigationPolicy.isSignInScreen("https://eternivity.com/register"));
+        assertFalse(NavigationPolicy.isSignInScreen(null));
     }
 
     @Test
