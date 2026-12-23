@@ -18,7 +18,7 @@ The launcher reads `https://eternivity.com/apps.json` (in the portal repo, `publ
 
 1. Deploy the new app on `https://<name>.eternivity.com` (one label under eternivity.com; anything else is refused).
 2. Add its service code to `ALL_SERVICE_CODES` in auth, and its origin to `cors_allowed_origins` in Vault.
-3. Add an entry to the portal's `public/apps.json` and an icon to `public/app-icons/<id>.svg`, deploy the portal.
+3. Add an entry to the portal's `public/apps.json` and an icon to `public/app-icons/<id>.webp`, deploy the portal.
 4. Optionally copy the entry into `src/registry/defaultRegistry.json` (the offline/first-launch fallback) in the next release.
 
 A new APK is only needed for a new native capability or permission, a launcher change, or the yearly Play target-API update.
@@ -69,7 +69,7 @@ JAVA_HOME="/c/Program Files/Android/Android Studio/jbr" ./gradlew testProdDebugU
 Flavors: `prod` (`com.eternivity.app`) and `staging` (`com.eternivity.app.staging`, installs beside it).
 Debugging: with a debug build on a phone or emulator, open `chrome://inspect` in desktop Chrome.
 
-Icons and splash: edit `scripts/make-icon-sources.mjs`, then
+Icons and splash: replace `assets/symbol.png` (the logo, 1024px, transparent), then
 `node scripts/make-icon-sources.mjs && npx capacitor-assets generate --android --iconBackgroundColor '#0b1020' --iconBackgroundColorDark '#0b1020' --splashBackgroundColor '#0b1020' --splashBackgroundColorDark '#0b1020'`.
 
 ## Google sign-in (not active yet)

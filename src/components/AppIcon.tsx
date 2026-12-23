@@ -6,7 +6,7 @@ import type { RegistryApp } from '../registry/schema'
  * then the first letter on the app's colour.
  */
 export default function AppIcon({ app, size = 52 }: { app: Pick<RegistryApp, 'id' | 'name' | 'icon' | 'color'>; size?: number }) {
-  const sources = [app.icon, `/app-icons/${app.id}.svg`].filter((x): x is string => !!x)
+  const sources = [app.icon, `/app-icons/${app.id}.webp`].filter((x): x is string => !!x)
   const [index, setIndex] = useState(0)
   const radius = Math.round(size * 0.27)
 

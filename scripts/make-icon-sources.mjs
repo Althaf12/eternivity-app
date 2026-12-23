@@ -3,23 +3,24 @@
 import sharp from 'sharp'
 
 const NIGHT = '#0b1020'
-const BRASS = '#d4a55a'
-// The portal's infinity mark, drawn in a 32x32 box.
-const MARK = 'M16 16c-2.6-3.9-5-5.8-7.6-5.8a5.8 5.8 0 0 0 0 11.6c2.6 0 5-1.9 7.6-5.8Zm0 0c2.6 3.9 5 5.8 7.6 5.8a5.8 5.8 0 0 0 0-11.6c-2.6 0-5 1.9-7.6 5.8Z'
+const NIGHT_TOP = '#24315e'
+const SYMBOL = 'assets/symbol.png'
 
-const mark = (size, scale, bg) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32">
-${bg ? `<rect width="32" height="32" fill="${bg}"/>` : ''}
-<g transform="translate(16 16) scale(${scale}) translate(-16 -16)">
-<path d="${MARK}" fill="none" stroke="${BRASS}" stroke-width="2.4" stroke-linejoin="round"/></g></svg>`
+const tile = (size) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="${NIGHT_TOP}"/><stop offset="1" stop-color="${NIGHT}"/></linearGradient></defs>
+<rect width="${size}" height="${size}" fill="url(#g)"/></svg>`)
+const plain = (size, background) => ({ create: { width: size, height: size, channels: 4, background } })
+const symbol = (size) => sharp(SYMBOL).resize(Math.round(size)).toBuffer()
 
-const out = async (svg, file) => {
-  await sharp(Buffer.from(svg)).png().toFile(`assets/${file}`)
+const out = async (base, symbolSize, file) => {
+  const layers = symbolSize ? [{ input: await symbol(symbolSize) }] : []
+  await sharp(base).composite(layers).png().toFile(`assets/${file}`)
   console.log('wrote', file)
 }
 
-await out(mark(1024, 0.78, NIGHT), 'icon-only.png')
-// Adaptive icon: the launcher crops to the middle ~66%, so keep the mark small.
-await out(mark(1024, 0.62, null), 'icon-foreground.png')
-await out(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"><rect width="1024" height="1024" fill="${NIGHT}"/></svg>`, 'icon-background.png')
-await out(mark(2732, 0.22, NIGHT), 'splash.png')
-await out(mark(2732, 0.22, NIGHT), 'splash-dark.png')
+await out(tile(1024), 1024 * 0.66, 'icon-only.png')
+// Adaptive icon: launchers crop to a circle or squircle, so keep the logo clear of the edge.
+await out(plain(1024, '#0000'), 1024 * 0.6, 'icon-foreground.png')
+await out(tile(1024), 0, 'icon-background.png')
+await out(plain(2732, NIGHT), 2732 * 0.16, 'splash.png')
+await out(plain(2732, NIGHT), 2732 * 0.16, 'splash-dark.png')
