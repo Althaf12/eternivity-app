@@ -144,9 +144,15 @@ export function start(canvas: HTMLCanvasElement, root: HTMLElement, onReady: () 
       if (n) {
         s.before = stops[n - 1].y
         s.travels = !s.pinned && !stops[n - 1].pinned && !still.matches
-        // On a tall screen the next section can be in view before any scrolling, and the logo still belongs to the first
-        s.leaves = Math.max(16, s.pinned ? s.top - H * 0.84 : s.before - H * 0.22)
-        s.lands = s.pinned ? Math.max(s.leaves + H * 0.3, s.top - H * 0.38) : Math.max(s.leaves + 120, Math.min(end - 40, s.y - H * 0.74))
+        s.leaves = Math.max(16, s.before - H * 0.22)
+        s.lands = Math.max(s.leaves + 120, Math.min(end - 40, s.y - H * 0.74))
+        if (s.pinned) {
+          // On a tall screen several sections are in view at once. The logo still waits for the first scroll, and each
+          // change waits for the one before it, so every one plays out in full
+          const prev = stops[n - 1]
+          s.leaves = Math.max(prev.pinned ? prev.lands + H * 0.06 : 16, s.top - H * 0.84)
+          s.lands = Math.max(s.leaves + Math.min(H * 0.46, (s.top - prev.top) * 0.6), s.top - H * 0.38)
+        }
       }
       if (s.pinned && stops[n - 1]?.pinned) s.low = -Infinity
       if (s.pinned && stops[n + 1]?.pinned) s.high = Infinity
@@ -207,28 +213,22 @@ export function start(canvas: HTMLCanvasElement, root: HTMLElement, onReady: () 
     let turnInto = clamp((way - 0.05) / 0.9)
     let show = 1
     if (b.travels) {
-      // Down behind the page, and into the next logo as it comes out into the open
+      // Down behind the page, faint enough to read over, and into the next logo as it comes out into the open
       const passed = clamp((scroll - b.leaves) / (b.lands - b.leaves))
       go = passed * passed * (3 - 2 * passed)
       turnInto = clamp((way - 0.3) / 0.7)
+      const y = mix(a.y, b.y, go)
+      const away = ease(a.size * 0.04, a.size * 0.3, y - a.y) * ease(0, b.size * 0.4, b.y - y)
+      // Frosted glass softens it, so behind a pane it can glow; behind bare words it has to be faint
+      const reach = a.size * 0.5
+      const behind = clamp(panes.reduce((sum, [top, foot]) => sum + Math.max(0, Math.min(foot, y + reach) - Math.max(top, y - reach)), 0) / (reach * 2))
+      show = mix(1, mix(0.3, 0.78, behind * behind), away)
     }
     if (still.matches) turnInto = go = way < 0.5 && held ? 0 : 1
     if (!held && i && !b.travels) show = ease(0, 0.12, way)
     // One about to hand over to a logo further down the page leaves before that one comes into view
     const after = stops[i + 1]
     if (after && !after.pinned && !after.travels) show *= 1 - ease(-0.2, -0.02, begun(after, scroll))
-    // Where it passes behind the page itself it must not outshine the words
-    if (b.travels || (narrow && held && i && !a.pinned)) {
-      const from = height(a, scroll)
-      const to = height(b, scroll)
-      const y = mix(from, to, go)
-      const away = ease(a.size * 0.04, a.size * 0.3, y - from) * ease(0, b.size * 0.4, to - y)
-      // Frosted glass softens it, so behind a pane it can glow; behind bare words it has to be faint
-      const reach = a.size * 0.5
-      const mid = y + scroll
-      const behind = clamp(panes.reduce((sum, [top, foot]) => sum + Math.max(0, Math.min(foot, mid + reach) - Math.max(top, mid - reach)), 0) / (reach * 2))
-      show *= mix(1, mix(0.3, 0.78, behind * behind), away)
-    }
     // The light sweeps across once when the page opens
     const age = still.matches ? 1 : clamp((now - born) / 2400)
     if (age < 1) moving = true
